@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Primary palette */
+  --primary:          hsl(224, 70%, 52%);
+  --primary-dark:     hsl(224, 70%, 44%);
+  --primary-light:    hsl(224, 70%, 96%);
+  --primary-muted:    hsl(224, 70%, 92%);
+
+  /* Sidebar */
+  --sidebar-bg:       hsl(222, 47%, 9%);
+  --sidebar-border:   hsl(222, 40%, 14%);
+  --sidebar-text:     hsl(215, 20%, 62%);
+  --sidebar-active:   hsl(224, 70%, 52%);
+  --sidebar-hover:    hsl(222, 40%, 14%);
+  --sidebar-width:    260px;
+
+  /* Status */
+  --success:          hsl(142, 64%, 40%);
+  --success-bg:       hsl(142, 64%, 95%);
+  --warning:          hsl(38, 92%, 50%);
+  --warning-bg:       hsl(38, 92%, 95%);
+  --danger:           hsl(0, 72%, 55%);
+  --danger-bg:        hsl(0, 72%, 96%);
+  --info:             hsl(199, 89%, 42%);
+  --info-bg:          hsl(199, 89%, 95%);
+
+  /* Text */
+  --text:             hsl(222, 47%, 11%);
+  --text-secondary:   hsl(215, 20%, 42%);
+  --text-muted:       hsl(215, 15%, 60%);
+
+  /* Surface */
+  --bg:               hsl(220, 25%, 97%);
+  --card:             hsl(0, 0%, 100%);
+  --border:           hsl(220, 15%, 88%);
+  --border-light:     hsl(220, 15%, 94%);
+
+  /* Misc */
+  --header-height:    64px;
+  --radius-sm:        6px;
+  --radius-md:        10px;
+  --radius-lg:        16px;
+  --shadow-sm:        0 1px 3px hsla(222,47%,11%,.07), 0 1px 2px hsla(222,47%,11%,.04);
+  --shadow-md:        0 4px 16px hsla(222,47%,11%,.08), 0 2px 4px hsla(222,47%,11%,.04);
+  --shadow-lg:        0 10px 32px hsla(222,47%,11%,.10), 0 4px 8px hsla(222,47%,11%,.04);
+  --transition:       0.2s ease;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--border-light); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

@@ -13,6 +13,7 @@ import LandingPage from './pages/public/LandingPage';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
 import ForgotPassword from './pages/public/ForgotPassword';
+import AuthCallback from './pages/public/AuthCallback';
 
 // User Pages
 import Dashboard from './pages/user/Dashboard';
@@ -49,6 +50,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/auth/callback" element={<AuthCallback />} />
 
             {/* User Routes */}
             <Route

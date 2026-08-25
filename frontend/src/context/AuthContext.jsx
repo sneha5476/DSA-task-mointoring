@@ -31,49 +31,53 @@ export const AuthProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    // Check active sessions
-    const initializeAuth = async () => {
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (session?.user) {
-          setUser(session.user);
-          const userProfile = await fetchUserProfile(session.user.id);
-          if (userProfile) {
-            setProfile(userProfile);
-            setRole(userProfile.role);
-          }
-        }
-      } catch (err) {
-        console.error('Error initializing auth session:', err);
-      } finally {
+    let isMounted = true;
+
+    const hydrateSession = async (session) => {
+      if (!isMounted) return;
+
+      if (!session?.user) {
+        setUser(null);
+        setProfile(null);
+        setRole(null);
         setLoading(false);
+        return;
       }
+
+      setUser(session.user);
+      setLoading(true);
+
+      try {
+        const userProfile = await fetchUserProfile(session.user.id);
+        if (!isMounted) return;
+
+        setProfile(userProfile);
+        setRole(userProfile?.role ?? null);
+      } catch (err) {
+        console.error('Error loading authenticated user:', err);
+        if (isMounted) {
+          setProfile(null);
+          setRole(null);
+        }
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+
+    const initializeAuth = async () => {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) console.error('Error initializing auth session:', error);
+      await hydrateSession(session);
     };
 
     initializeAuth();
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      setLoading(true);
-      if (session?.user) {
-        setUser(session.user);
-        const userProfile = await fetchUserProfile(session.user.id);
-        if (userProfile) {
-          setProfile(userProfile);
-          setRole(userProfile.role);
-        } else {
-          setProfile(null);
-          setRole(null);
-        }
-      } else {
-        setUser(null);
-        setProfile(null);
-        setRole(null);
-      }
-      setLoading(false);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      void hydrateSession(session);
     });
 
     return () => {
+      isMounted = false;
       subscription?.unsubscribe();
     };
   }, []);
@@ -99,7 +103,7 @@ export const AuthProvider = ({ children }) => {
     return supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin + '/dashboard',
+        redirectTo: `${window.location.origin}/auth/callback`,
       },
     });
   };

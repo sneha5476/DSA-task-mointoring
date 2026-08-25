@@ -18,7 +18,11 @@ const ProtectedRoute = ({ children, requiredRole }) => {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (requiredRole && role && role !== requiredRole) {
+  if (requiredRole && !role) {
+    return <LoadingSpinner message="Loading your profile…" />;
+  }
+
+  if (requiredRole && role !== requiredRole) {
     if (role === 'ADMIN') {
       return <Navigate to="/admin/dashboard" replace />;
     } else {

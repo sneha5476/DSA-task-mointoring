@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
-const StatCard = ({ title, value, icon, color = 'primary' }) => {
-  return (
+const StatCard = ({ title, value, icon, color = 'primary', to }) => {
+  const content = (
     <div className="card border-0 shadow-sm h-100">
       <div className="card-body">
         <div className="d-flex align-items-center mb-3">
@@ -14,6 +15,8 @@ const StatCard = ({ title, value, icon, color = 'primary' }) => {
       </div>
     </div>
   );
+
+  return to ? <Link to={to} className="text-decoration-none text-reset">{content}</Link> : content;
 };
 
 export default StatCard;

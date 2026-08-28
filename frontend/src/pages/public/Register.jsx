@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import PasswordInput from '../../components/common/PasswordInput';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -123,9 +124,7 @@ const Register = () => {
             
             <div className="mb-3">
               <label className="form-label fw-medium small">Password</label>
-              <input
-                type="password"
-                className="form-control"
+              <PasswordInput
                 placeholder="Create a password"
                 required
                 value={password}
@@ -135,9 +134,7 @@ const Register = () => {
 
             <div className="mb-4">
               <label className="form-label fw-medium small">Confirm Password</label>
-              <input
-                type="password"
-                className="form-control"
+              <PasswordInput
                 placeholder="Confirm your password"
                 required
                 value={confirmPassword}

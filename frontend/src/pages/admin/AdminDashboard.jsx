@@ -106,6 +106,9 @@ const AdminDashboard = () => {
           <p className="text-muted mb-0">DSA Platform Overview & Student Monitoring Metrics</p>
         </div>
         <div className="d-flex gap-2">
+          <Link to="/admin/submissions" className="btn btn-outline-primary">
+            <i className="bi bi-send-check me-2"></i>Submissions
+          </Link>
           <Link to="/admin/problems/create" className="btn btn-primary">
             <i className="bi bi-plus-lg me-2"></i>Create DSA Problem
           </Link>
@@ -153,8 +156,8 @@ const AdminDashboard = () => {
 
       {/* Recent Activity Table */}
       <div className="card border-0 shadow-sm">
-        <div className="card-header bg-white border-bottom-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
-          <h5 className="fw-bold mb-0">Recent Task Assignments</h5>
+        <div className="card-header border-bottom-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+          <h5 className="fw-bold mb-0" style={{ color: 'var(--text)' }}>Recent Task Assignments</h5>
           <Link to="/admin/monitoring" className="btn btn-sm btn-link text-decoration-none">View All Assignments</Link>
         </div>
         <div className="card-body">
@@ -179,11 +182,11 @@ const AdminDashboard = () => {
                   {recentAssignments.slice(0, 6).map((task) => (
                     <tr key={task.id}>
                       <td className="ps-3 py-3">
-                        <div className="fw-medium">{task.user?.name || task.user?.email || 'Unknown User'}</div>
-                        <div className="small text-muted">{task.user?.email}</div>
+                        <div className="fw-medium" style={{ color: 'var(--text)' }}>{task.user?.name || task.user?.email || 'Unknown User'}</div>
+                        <div className="small" style={{ color: 'var(--text-muted)' }}>{task.user?.email}</div>
                       </td>
                       <td>
-                        <div className="fw-medium">{task.problem?.title || 'Unknown Problem'}</div>
+                        <div className="fw-medium" style={{ color: 'var(--text)' }}>{task.problem?.title || 'Unknown Problem'}</div>
                       </td>
                       <td>
                         <span className="badge bg-secondary bg-opacity-10 text-secondary border">{task.problem?.topic || 'N/A'}</span>

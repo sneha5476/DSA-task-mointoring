@@ -97,19 +97,19 @@ const Dashboard = () => {
       {/* Stat Cards */}
       <div className="row g-4 mb-4">
         <div className="col-6 col-sm-4 col-xl">
-          <StatCard title="Available Problems" value={stats.totalAvailableProblems} icon="code-square" color="info" />
+          <StatCard title="Available Problems" value={stats.totalAvailableProblems} icon="code-square" color="info" to="/problems" />
         </div>
         <div className="col-6 col-sm-4 col-xl">
-          <StatCard title="My Tasks" value={stats.myTasks} icon="list-task" color="primary" />
+          <StatCard title="My Tasks" value={stats.myTasks} icon="list-task" color="primary" to="/my-tasks" />
         </div>
         <div className="col-6 col-sm-4 col-xl">
-          <StatCard title="Uncompleted" value={stats.uncompleted} icon="clock-history" color="secondary" />
+          <StatCard title="Uncompleted" value={stats.uncompleted} icon="clock-history" color="secondary" to="/uncompleted" />
         </div>
         <div className="col-6 col-sm-4 col-xl">
-          <StatCard title="Ongoing" value={stats.ongoing} icon="play-circle" color="warning" />
+          <StatCard title="Ongoing" value={stats.ongoing} icon="play-circle" color="warning" to="/my-tasks?status=ONGOING" />
         </div>
         <div className="col-6 col-sm-4 col-xl">
-          <StatCard title="Completed" value={stats.completed} icon="check2-circle" color="success" />
+          <StatCard title="Completed" value={stats.completed} icon="check2-circle" color="success" to="/my-tasks?status=COMPLETED" />
         </div>
       </div>
 
@@ -117,8 +117,8 @@ const Dashboard = () => {
         {/* Recent Tasks Table */}
         <div className="col-lg-8">
           <div className="card border-0 shadow-sm h-100">
-            <div className="card-header bg-white border-bottom-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
-              <h5 className="fw-bold mb-0">Recent Tasks</h5>
+            <div className="card-header border-bottom-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+              <h5 className="fw-bold mb-0" style={{ color: 'var(--text)' }}>Recent Tasks</h5>
               <Link to="/my-tasks" className="btn btn-sm btn-link text-decoration-none">View All</Link>
             </div>
             <div className="card-body">
@@ -143,7 +143,7 @@ const Dashboard = () => {
                       {recentTasks.slice(0, 5).map((task) => (
                         <tr key={task.id}>
                           <td>
-                            <div className="fw-medium">{task.problem?.title}</div>
+                            <div className="fw-medium" style={{ color: 'var(--text)' }}>{task.problem?.title}</div>
                           </td>
                           <td>
                             <span className="badge bg-secondary bg-opacity-10 text-secondary border">{task.problem?.topic}</span>
@@ -169,8 +169,8 @@ const Dashboard = () => {
         {/* Upcoming Deadlines */}
         <div className="col-lg-4">
           <div className="card border-0 shadow-sm h-100">
-            <div className="card-header bg-white border-bottom-0 pt-4 pb-0">
-              <h5 className="fw-bold mb-0">Upcoming Deadlines</h5>
+            <div className="card-header border-bottom-0 pt-4 pb-0">
+              <h5 className="fw-bold mb-0" style={{ color: 'var(--text)' }}>Upcoming Deadlines</h5>
             </div>
             <div className="card-body">
               {recentTasks.filter((t) => t.status !== 'COMPLETED' && t.problem?.due_date).length === 0 ? (

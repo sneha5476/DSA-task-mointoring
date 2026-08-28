@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ThemeToggle from '../../components/common/ThemeToggle';
 import './LandingPage.css';
 
 /* ── Bar chart mini-component ──────────────────────── */
@@ -103,12 +104,14 @@ export default function LandingPage() {
             <li><a className="lp-nav-link active" onClick={() => scrollTo('hero')}>Home</a></li>
             <li><a className="lp-nav-link" onClick={() => scrollTo('features')}>Features</a></li>
             <li><a className="lp-nav-link" onClick={() => navigate('/login')}>Your Cases</a></li>
-            <li><a className="lp-nav-link" onClick={() => scrollTo('footer')}>Setting</a></li>
           </ul>
 
-          <button className="lp-btn-primary lp-nav-cta" onClick={() => navigate('/login')}>
-            Join Community
-          </button>
+          <div className="lp-nav-actions">
+            <button className="lp-btn-primary lp-nav-cta" onClick={() => navigate('/login')}>
+              Join Community
+            </button>
+            <ThemeToggle />
+          </div>
 
           {/* Hamburger */}
           <button className="lp-hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
@@ -123,7 +126,6 @@ export default function LandingPage() {
           <a onClick={() => scrollTo('hero')}>Home</a>
           <a onClick={() => scrollTo('features')}>Features</a>
           <a onClick={() => { navigate('/login'); setMenuOpen(false); }}>Your Cases</a>
-          <a onClick={() => scrollTo('footer')}>Setting</a>
           <button className="lp-btn-primary" onClick={() => navigate('/login')}>Join Community</button>
         </div>
       </nav>

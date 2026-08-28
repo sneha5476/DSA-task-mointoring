@@ -9,6 +9,8 @@ const AdminLayout = () => {
     { label: 'Problems', path: '/admin/problems', icon: 'list-columns-reverse' },
     { label: 'Users', path: '/admin/users', icon: 'people' },
     { label: 'Monitoring', path: '/admin/monitoring', icon: 'activity' },
+    { label: 'Submissions', path: '/admin/submissions', icon: 'send-check' },
+    { label: 'Leaderboard', path: '/admin/leaderboard', icon: 'trophy' },
     { label: 'Profile', path: '/admin/profile', icon: 'person-gear' }
   ];
 

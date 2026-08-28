@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import { ThemeProvider } from './context/ThemeContext';
 
 // Layouts
 import UserLayout from './components/layouts/UserLayout';
@@ -13,6 +14,7 @@ import LandingPage from './pages/public/LandingPage';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
 import ForgotPassword from './pages/public/ForgotPassword';
+import UpdatePassword from './pages/public/UpdatePassword';
 import AuthCallback from './pages/public/AuthCallback';
 
 // User Pages
@@ -35,14 +37,19 @@ import UserDetails from './pages/admin/UserDetails';
 import AdminMonitoring from './pages/admin/AdminMonitoring';
 import AdminProfile from './pages/admin/AdminProfile';
 
+import AdminSubmissions from './pages/admin/AdminSubmissions';
+
+import Leaderboard from './pages/common/Leaderboard';
+
 import './App.css';
 
 function App() {
   return (
-    <AuthProvider>
-      <NotificationProvider>
-        <BrowserRouter>
-          <Routes>
+    <ThemeProvider>
+      <AuthProvider>
+        <NotificationProvider>
+          <BrowserRouter>
+            <Routes>
             {/* Landing Page */}
             <Route path="/" element={<LandingPage />} />
             
@@ -50,6 +57,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/update-password" element={<UpdatePassword />} />
             <Route path="/auth/callback" element={<AuthCallback />} />
 
             {/* User Routes */}
@@ -67,6 +75,7 @@ function App() {
               <Route path="/uncompleted" element={<Uncompleted />} />
               <Route path="/ongoing" element={<Ongoing />} />
               <Route path="/completed" element={<Completed />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
               <Route path="/profile" element={<Profile />} />
             </Route>
 
@@ -81,21 +90,24 @@ function App() {
             >
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
               <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="submissions" element={<AdminSubmissions />} />
               <Route path="problems" element={<AdminProblems />} />
               <Route path="problems/create" element={<CreateProblem />} />
               <Route path="problems/:id" element={<ProblemDetails />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="users/:id" element={<UserDetails />} />
               <Route path="monitoring" element={<AdminMonitoring />} />
+              <Route path="leaderboard" element={<Leaderboard />} />
               <Route path="profile" element={<AdminProfile />} />
             </Route>
 
             {/* 404 Catch-all */}
             <Route path="*" element={<Navigate to="/login" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </NotificationProvider>
-    </AuthProvider>
+            </Routes>
+          </BrowserRouter>
+        </NotificationProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

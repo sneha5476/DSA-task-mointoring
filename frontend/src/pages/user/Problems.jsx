@@ -1,17 +1,20 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import { useAuth } from '../../hooks/useAuth';
 import { supabase } from '../../services/supabaseClient';
 
 const Problems = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [problems, setProblems] = useState([]);
   const [userAssignments, setUserAssignments] = useState({});
   const [claimingId, setClaimingId] = useState(null);
+  const [claimSuccess, setClaimSuccess] = useState(null);
 
-  // Filter States
+  // View & Filter States
+  const [viewTab, setViewTab] = useState('UNCLAIMED'); // 'UNCLAIMED' | 'ALL'
   const [search, setSearch] = useState('');
   const [difficulty, setDifficulty] = useState('ALL');
   const [topic, setTopic] = useState('ALL');
@@ -65,9 +68,10 @@ const Problems = () => {
   }, [problems]);
 
   // Claim problem handler
-  const handleClaim = async (problemId) => {
+  const handleClaim = async (problemId, problemTitle) => {
     if (!user) return;
     setClaimingId(problemId);
+    setClaimSuccess(null);
 
     try {
       const { data, error } = await supabase
@@ -88,6 +92,10 @@ const Problems = () => {
           ...prev,
           [problemId]: data,
         }));
+        setClaimSuccess({
+          taskId: data.id,
+          title: problemTitle || 'Problem',
+        });
       }
     } catch (err) {
       alert('Error claiming problem: ' + err.message);
@@ -100,6 +108,9 @@ const Problems = () => {
   const filteredProblems = useMemo(() => {
     return problems
       .filter((p) => {
+        const isClaimed = !!userAssignments[p.id];
+        if (viewTab === 'UNCLAIMED' && isClaimed) return false;
+
         const matchesSearch = p.title.toLowerCase().includes(search.toLowerCase()) ||
           p.description?.toLowerCase().includes(search.toLowerCase());
         const matchesDiff = difficulty === 'ALL' || p.difficulty === difficulty;
@@ -111,7 +122,11 @@ const Problems = () => {
         if (sortBy === 'oldest') return new Date(a.created_at) - new Date(b.created_at);
         return 0;
       });
-  }, [problems, search, difficulty, topic, sortBy]);
+  }, [problems, userAssignments, viewTab, search, difficulty, topic, sortBy]);
+
+  const unclaimedCount = useMemo(() => {
+    return problems.filter((p) => !userAssignments[p.id]).length;
+  }, [problems, userAssignments]);
 
   const diffColor = (d) => (d === 'HARD' ? 'danger' : d === 'MEDIUM' ? 'warning' : 'success');
   const diffLabel = (d) => (d ? d.charAt(0) + d.slice(1).toLowerCase() : '');
@@ -122,16 +137,56 @@ const Problems = () => {
 
   return (
     <div>
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <div>
           <h3 className="fw-bold mb-1">Available DSA Problems</h3>
-          <p className="text-muted mb-0">Browse and claim problems to add them to your tasks.</p>
+          <p className="text-muted mb-0">Browse and claim problems to add them to your tasks (Uncompleted).</p>
         </div>
+        <Link to="/my-tasks?status=UNCOMPLETED" className="btn btn-outline-primary">
+          <i className="bi bi-clock-history me-2"></i>My Uncompleted Tasks
+        </Link>
       </div>
 
-      {/* Filters Card */}
+      {claimSuccess && (
+        <div className="alert alert-success alert-dismissible fade show d-flex align-items-center justify-content-between mb-4 shadow-sm" role="alert">
+          <div>
+            <i className="bi bi-check-circle-fill me-2 fs-5"></i>
+            <strong>Successfully claimed "{claimSuccess.title}"!</strong> It has been added to <strong>My Tasks → Uncompleted</strong>.
+          </div>
+          <div className="d-flex align-items-center gap-2">
+            <button
+              className="btn btn-sm btn-success fw-medium"
+              onClick={() => navigate('/my-tasks?status=UNCOMPLETED')}
+            >
+              Go to Uncompleted Tasks
+            </button>
+            <button type="button" className="btn-close" onClick={() => setClaimSuccess(null)} aria-label="Close"></button>
+          </div>
+        </div>
+      )}
+
+      {/* Tabs & Filters Card */}
       <div className="card border-0 shadow-sm mb-4">
         <div className="card-body">
+          <div className="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3 flex-wrap gap-2">
+            <div className="btn-group" role="group">
+              <button
+                type="button"
+                className={`btn btn-sm ${viewTab === 'UNCLAIMED' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                onClick={() => setViewTab('UNCLAIMED')}
+              >
+                Available to Claim ({unclaimedCount})
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${viewTab === 'ALL' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                onClick={() => setViewTab('ALL')}
+              >
+                All Published Problems ({problems.length})
+              </button>
+            </div>
+          </div>
+
           <div className="row g-3">
             <div className="col-md-4">
               <div className="input-group">
@@ -195,7 +250,11 @@ const Problems = () => {
             <div className="card border-0 shadow-sm py-5 text-center">
               <i className="bi bi-search display-4 text-muted"></i>
               <h5 className="fw-bold mt-3">No Problems Found</h5>
-              <p className="text-muted">Try adjusting your search terms or filters.</p>
+              <p className="text-muted">
+                {viewTab === 'UNCLAIMED' && unclaimedCount === 0
+                  ? "You have claimed all available problems!"
+                  : "Try adjusting your search terms or filters."}
+              </p>
             </div>
           </div>
         ) : (
@@ -244,7 +303,7 @@ const Problems = () => {
                       ) : (
                         <button
                           className="btn btn-sm btn-primary fw-medium"
-                          onClick={() => handleClaim(prob.id)}
+                          onClick={() => handleClaim(prob.id, prob.title)}
                           disabled={isClaiming}
                         >
                           {isClaiming ? (

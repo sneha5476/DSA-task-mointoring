@@ -11,6 +11,7 @@ const UserLayout = () => {
     { label: 'Uncompleted', path: '/uncompleted', icon: 'clock-history' },
     { label: 'Ongoing', path: '/ongoing', icon: 'play-circle' },
     { label: 'Completed', path: '/completed', icon: 'check2-circle' },
+    { label: 'Leaderboard', path: '/leaderboard', icon: 'trophy' },
     { label: 'Profile', path: '/profile', icon: 'person' }
   ];
 

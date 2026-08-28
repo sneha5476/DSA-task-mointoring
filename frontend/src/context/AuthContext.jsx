@@ -114,7 +114,7 @@ export const AuthProvider = ({ children }) => {
 
   const resetPassword = (email) => {
     return supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + '/reset-password',
+      redirectTo: window.location.origin + '/update-password',
     });
   };
 

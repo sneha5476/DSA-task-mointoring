@@ -71,7 +71,6 @@ const NotificationDropdown = () => {
         );
       default:
         return (
-
           <div className="rounded-circle bg-info bg-opacity-10 text-info p-2 d-flex align-items-center justify-content-center" style={{ width: '38px', height: '38px', flexShrink: 0 }}>
             <i className="bi bi-bell-fill fs-6"></i>
           </div>
@@ -84,15 +83,18 @@ const NotificationDropdown = () => {
       {/* Notification Bell Button */}
       <button
         type="button"
-        className="btn btn-light rounded-circle position-relative p-2 d-flex align-items-center justify-content-center border-0 shadow-sm"
+        className="notification-btn btn rounded-circle position-relative p-2 d-flex align-items-center justify-content-center"
         style={{ width: '40px', height: '40px' }}
         onClick={() => setIsOpen(!isOpen)}
         title="Notifications"
         aria-label="Notifications"
       >
-        <i className="bi bi-bell fs-5 text-dark"></i>
+        <i className="bi bi-bell fs-5"></i>
         {unreadCount > 0 && (
-          <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light" style={{ fontSize: '10px' }}>
+          <span
+            className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            style={{ fontSize: '10px', border: '2px solid var(--card)' }}
+          >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -101,13 +103,13 @@ const NotificationDropdown = () => {
       {/* Popover / Dropdown Menu */}
       {isOpen && (
         <div
-          className="position-absolute end-0 mt-2 bg-white rounded-3 shadow-lg border-0 overflow-hidden z-3"
+          className="notification-dropdown position-absolute end-0 mt-2 rounded-3 shadow-lg overflow-hidden"
           style={{ width: '360px', maxWidth: '90vw', zIndex: 1050 }}
         >
           {/* Header */}
-          <div className="d-flex align-items-center justify-content-between px-3 py-3 bg-light border-bottom">
+          <div className="notification-dropdown-header d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
             <div className="d-flex align-items-center gap-2">
-              <h6 className="fw-bold mb-0 text-dark">Notifications</h6>
+              <h6 className="fw-bold mb-0" style={{ color: 'var(--dropdown-text)' }}>Notifications</h6>
               {unreadCount > 0 && (
                 <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill small">
                   {unreadCount} new
@@ -126,23 +128,24 @@ const NotificationDropdown = () => {
           </div>
 
           {/* List Content */}
-          <div className="overflow-auto" style={{ maxHeight: '360px' }}>
+          <div className="overflow-auto" style={{ maxHeight: '360px', backgroundColor: 'var(--dropdown-bg)' }}>
             {notifications.length === 0 ? (
-              <div className="text-center py-5 px-3">
-                <div className="rounded-circle bg-light d-inline-flex align-items-center justify-content-center p-3 mb-2">
-                  <i className="bi bi-bell-slash text-muted fs-4"></i>
+              <div className="text-center py-5 px-3" style={{ backgroundColor: 'var(--dropdown-bg)' }}>
+                <div
+                  className="rounded-circle d-inline-flex align-items-center justify-content-center p-3 mb-2"
+                  style={{ background: 'var(--bg-hover)' }}
+                >
+                  <i className="bi bi-bell-slash fs-4" style={{ color: 'var(--text-muted)' }}></i>
                 </div>
-                <h6 className="fw-medium text-dark small mb-1">No notifications</h6>
-                <p className="text-muted small mb-0">You're all caught up! Check back later.</p>
+                <h6 className="fw-medium small mb-1" style={{ color: 'var(--dropdown-text)' }}>No notifications</h6>
+                <p className="small mb-0" style={{ color: 'var(--dropdown-muted)' }}>You're all caught up! Check back later.</p>
               </div>
             ) : (
-              <div className="list-group list-group-flush">
+              <div>
                 {notifications.map((notif) => (
                   <div
                     key={notif.id}
-                    className={`list-group-item list-group-item-action border-bottom px-3 py-3 d-flex align-items-start gap-3 cursor-pointer ${
-                      !notif.is_read ? 'bg-primary bg-opacity-10 border-start border-primary border-3' : ''
-                    }`}
+                    className={`notification-item d-flex align-items-start gap-3 px-3 py-3 border-bottom ${!notif.is_read ? 'unread' : ''}`}
                     style={{ cursor: 'pointer', transition: 'background-color 0.15s ease-in-out' }}
                     onClick={() => handleNotificationClick(notif)}
                   >
@@ -150,21 +153,25 @@ const NotificationDropdown = () => {
 
                     <div className="flex-grow-1 min-w-0">
                       <div className="d-flex align-items-center justify-content-between mb-1">
-                        <span className={`fw-semibold small ${!notif.is_read ? 'text-dark' : 'text-secondary'}`}>
+                        <span
+                          className="fw-semibold small"
+                          style={{ color: notif.is_read ? 'var(--text-secondary)' : 'var(--dropdown-text)' }}
+                        >
                           {notif.title}
                         </span>
-                        <span className="text-muted" style={{ fontSize: '11px' }}>
+                        <span style={{ fontSize: '11px', color: 'var(--dropdown-muted)', flexShrink: 0, marginLeft: '8px' }}>
                           {formatTime(notif.created_at)}
                         </span>
                       </div>
-                      <p className="text-muted small mb-0 lh-sm text-break" style={{ fontSize: '12px' }}>
+                      <p className="small mb-0 lh-sm text-break" style={{ fontSize: '12px', color: 'var(--dropdown-muted)' }}>
                         {notif.message}
                       </p>
                     </div>
 
                     <button
                       type="button"
-                      className="btn btn-link btn-sm text-muted p-0 opacity-50 hover-opacity-100"
+                      className="btn btn-link btn-sm p-0"
+                      style={{ color: 'var(--text-muted)', opacity: 0.6 }}
                       onClick={(e) => {
                         e.stopPropagation();
                         deleteNotification(notif.id);
@@ -181,8 +188,8 @@ const NotificationDropdown = () => {
 
           {/* Footer */}
           {notifications.length > 0 && (
-            <div className="p-2 bg-light border-top text-center">
-              <span className="text-muted small" style={{ fontSize: '11px' }}>
+            <div className="notification-dropdown-footer p-2 border-top text-center">
+              <span style={{ fontSize: '11px', color: 'var(--dropdown-muted)' }}>
                 Task Monitoring Real-time Notifications
               </span>
             </div>

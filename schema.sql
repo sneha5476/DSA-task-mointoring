@@ -24,8 +24,15 @@ CREATE TABLE IF NOT EXISTS public.problems (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     title VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
+    input_format TEXT NOT NULL DEFAULT '',
+    output_format TEXT NOT NULL DEFAULT '',
+    constraints TEXT NOT NULL DEFAULT '',
+    rules TEXT NOT NULL DEFAULT '',
     difficulty VARCHAR(50) NOT NULL,
-    topic VARCHAR(100) NOT NULL,
+    topic VARCHAR(100),
+    time_limit INT NOT NULL DEFAULT 1000,
+    memory_limit INT NOT NULL DEFAULT 256,
+    maximum_score INT NOT NULL DEFAULT 5,
     posted_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     due_date TIMESTAMP WITH TIME ZONE,
     status VARCHAR(50) NOT NULL DEFAULT 'PUBLISHED',
@@ -40,6 +47,65 @@ CREATE TABLE IF NOT EXISTS public.problems (
 CREATE INDEX IF NOT EXISTS idx_problems_posted_at ON public.problems(posted_at DESC);
 CREATE INDEX IF NOT EXISTS idx_problems_difficulty ON public.problems(difficulty);
 CREATE INDEX IF NOT EXISTS idx_problems_status ON public.problems(status);
+
+ALTER TABLE public.problems ADD COLUMN IF NOT EXISTS input_format TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.problems ADD COLUMN IF NOT EXISTS output_format TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.problems ADD COLUMN IF NOT EXISTS constraints TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.problems ADD COLUMN IF NOT EXISTS rules TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.problems ADD COLUMN IF NOT EXISTS time_limit INT NOT NULL DEFAULT 1000;
+ALTER TABLE public.problems ADD COLUMN IF NOT EXISTS memory_limit INT NOT NULL DEFAULT 256;
+ALTER TABLE public.problems ADD COLUMN IF NOT EXISTS maximum_score INT NOT NULL DEFAULT 5;
+ALTER TABLE public.problems ALTER COLUMN topic DROP NOT NULL;
+
+-- Repeatable public examples and private/visible execution test cases
+CREATE TABLE IF NOT EXISTS public.problem_examples (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    problem_id UUID NOT NULL REFERENCES public.problems(id) ON DELETE CASCADE,
+    sample_input TEXT NOT NULL,
+    sample_output TEXT NOT NULL,
+    display_order INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS public.problem_test_cases (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    problem_id UUID NOT NULL REFERENCES public.problems(id) ON DELETE CASCADE,
+    test_input TEXT NOT NULL,
+    expected_output TEXT NOT NULL,
+    is_visible BOOLEAN NOT NULL DEFAULT FALSE,
+    display_order INT NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_problem_examples_problem_id ON public.problem_examples(problem_id, display_order);
+CREATE INDEX IF NOT EXISTS idx_problem_test_cases_problem_id ON public.problem_test_cases(problem_id, display_order);
+
+-- User-owned code versions and separate evaluation history
+CREATE TABLE IF NOT EXISTS public.saved_code (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    problem_id UUID NOT NULL REFERENCES public.problems(id) ON DELETE CASCADE,
+    language VARCHAR(30) NOT NULL,
+    source_code TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+    CONSTRAINT chk_saved_code_language CHECK (language IN ('Python', 'Java', 'C++', 'JavaScript'))
+);
+
+CREATE TABLE IF NOT EXISTS public.code_submissions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    problem_id UUID NOT NULL REFERENCES public.problems(id) ON DELETE CASCADE,
+    language VARCHAR(30) NOT NULL,
+    source_code TEXT NOT NULL,
+    evaluation_status VARCHAR(30) NOT NULL,
+    passed_tests INT NOT NULL DEFAULT 0,
+    total_tests INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+    CONSTRAINT chk_submission_language CHECK (language IN ('Python', 'Java', 'C++', 'JavaScript')),
+    CONSTRAINT chk_evaluation_status CHECK (evaluation_status IN ('PASSED', 'FAILED'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_saved_code_owner_problem ON public.saved_code(user_id, problem_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_code_submissions_owner_problem ON public.code_submissions(user_id, problem_id, created_at DESC);
 
 -- ==========================================
 -- 3. Create Task Assignments Table (public.task_assignments)
@@ -60,8 +126,8 @@ CREATE TABLE IF NOT EXISTS public.task_assignments (
     CONSTRAINT unique_user_problem UNIQUE (user_id, problem_id),
     CONSTRAINT chk_task_status CHECK (status IN ('UNCOMPLETED', 'ONGOING', 'COMPLETED')),
     CONSTRAINT chk_progress CHECK (progress >= 0 AND progress <= 100),
-    CONSTRAINT chk_linkedin_completed CHECK (
-        (status = 'COMPLETED' AND progress = 100 AND linkedin_url IS NOT NULL AND linkedin_url <> '') OR
+    CONSTRAINT chk_task_completion CHECK (
+        (status = 'COMPLETED' AND progress = 100) OR
         (status <> 'COMPLETED')
     )
 );

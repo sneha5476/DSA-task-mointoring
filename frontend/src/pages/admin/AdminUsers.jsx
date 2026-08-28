@@ -150,9 +150,9 @@ const AdminUsers = () => {
               </div>
             </div>
 
-            <div className="bg-light rounded-3 p-3 mb-3">
-              <div className="fw-medium">{confirmTarget.name}</div>
-              <div className="small text-muted">{confirmTarget.email}</div>
+            <div className="rounded-3 p-3 mb-3" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)' }}>
+              <div className="fw-medium" style={{ color: 'var(--text)' }}>{confirmTarget.name}</div>
+              <div className="small" style={{ color: 'var(--text-muted)' }}>{confirmTarget.email}</div>
             </div>
 
             <div className="alert alert-warning py-2 px-3 small mb-4 rounded-3">
@@ -248,7 +248,7 @@ const AdminUsers = () => {
                               {initial}
                             </div>
                             <div>
-                              <Link to={`/admin/users/${u.id}`} className="fw-medium text-dark text-decoration-none hover-primary">
+                              <Link to={`/admin/users/${u.id}`} className="fw-medium text-decoration-none hover-primary" style={{ color: 'var(--text)' }}>
                                 {u.name || 'Unnamed User'}
                               </Link>
                               <div className="small text-muted">{u.email}</div>

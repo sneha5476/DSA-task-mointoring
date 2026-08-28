@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { supabase } from '../../services/supabaseClient';
+import PasswordInput from '../../components/common/PasswordInput';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -103,10 +104,8 @@ const Login = () => {
                 <label className="form-label fw-medium small mb-0">Password</label>
                 <Link to="/forgot-password" className="small text-decoration-none">Forgot password?</Link>
               </div>
-              <input
-                type="password"
+              <PasswordInput
                 name="password"
-                className="form-control"
                 placeholder="Enter your password"
                 required
                 value={password}

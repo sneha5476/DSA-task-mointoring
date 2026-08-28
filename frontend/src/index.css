@@ -7,62 +7,195 @@
 }
 
 :root {
-  /* Primary palette */
-  --primary:          hsl(224, 70%, 52%);
-  --primary-dark:     hsl(224, 70%, 44%);
-  --primary-light:    hsl(224, 70%, 96%);
-  --primary-muted:    hsl(224, 70%, 92%);
+  --bg-primary:       #FAF3E1;
+  --bg-secondary:     #F5E7C6;
+  --bg-surface:       #FFFFFF;
+  --bg-sidebar:       #222222;
+  --bg-hover:         #F5E7C6;
+  --bg-input:         #FFFFFF;
 
-  /* Sidebar */
-  --sidebar-bg:       hsl(222, 47%, 9%);
-  --sidebar-border:   hsl(222, 40%, 14%);
-  --sidebar-text:     hsl(215, 20%, 62%);
-  --sidebar-active:   hsl(224, 70%, 52%);
-  --sidebar-hover:    hsl(222, 40%, 14%);
-  --sidebar-width:    260px;
+  /* Specified Text Colors - Light Mode Palette */
+  --text-primary:     #222222;
+  --text-secondary:   #4A4A4A;
+  --text-muted:       #666666;
+  --text-placeholder: #888888;
+  --card-text:        #222222;
+  --heading-color:    #222222;
+  --link-color:       #FF6D1F;
+  --text-disabled:    #888888;
+  --text-white:       #FFFFFF;
+  --text:             #222222;
 
-  /* Status */
-  --success:          hsl(142, 64%, 40%);
-  --success-bg:       hsl(142, 64%, 95%);
-  --warning:          hsl(38, 92%, 50%);
-  --warning-bg:       hsl(38, 92%, 95%);
-  --danger:           hsl(0, 72%, 55%);
-  --danger-bg:        hsl(0, 72%, 96%);
-  --info:             hsl(199, 89%, 42%);
-  --info-bg:          hsl(199, 89%, 95%);
+  --border-color:     #E6D7B3;
+  --border-focus:     #FF6D1F;
 
-  /* Text */
-  --text:             hsl(222, 47%, 11%);
-  --text-secondary:   hsl(215, 20%, 42%);
-  --text-muted:       hsl(215, 15%, 60%);
+  /* Primary Orange Palette */
+  --primary:          #FF6D1F;
+  --primary-dark:     #E0560D;
+  --primary-light:    #FFF0E6;
+  --primary-muted:    #FFE2D1;
+  --secondary:        #4A4A4A;
+  --accent:           #FF6D1F;
 
-  /* Surface */
-  --bg:               hsl(220, 25%, 97%);
-  --card:             hsl(0, 0%, 100%);
-  --border:           hsl(220, 15%, 88%);
-  --border-light:     hsl(220, 15%, 94%);
+  /* Dark Sidebar in Light Mode */
+  --sidebar-bg:           #222222;
+  --sidebar-border:       #333333;
+  --sidebar-text:         #F5E7C6;
+  --sidebar-active:       #FF6D1F;
+  --sidebar-hover:        #333333;
+  --sidebar-width:        260px;
+  --sidebar-brand-text:   #FAF3E1;
+  --sidebar-hover-text:   #FFFFFF;
+
+  /* Status Colors */
+  --success:          #16A34A;
+  --success-bg:       #DCFCE7;
+  --success-text:     #14532D;
+  --warning:          #D97706;
+  --warning-bg:       #FEF3C7;
+  --warning-text:     #78350F;
+  --danger:           #DC2626;
+  --danger-bg:        #FEE2E2;
+  --danger-text:      #7F1D1D;
+  --info:             #2563EB;
+  --info-bg:          #DBEAFE;
+  --info-text:        #1E3A8A;
+
+  /* Surface & Cards - Subtle Cream/Beige tone */
+  --bg:               #FAF3E1;
+  --card:             #FAF4E8;
+  --border:           #E6D7B3;
+  --border-light:     #F5E7C6;
+
+  /* Code / output areas */
+  --code-bg:          #222222;
+  --code-text:        #FAF3E1;
+
+  /* Notification / dropdown */
+  --dropdown-bg:      #FAF4E8;
+  --dropdown-header:  #F5E7C6;
+  --dropdown-text:    #222222;
+  --dropdown-muted:   #666666;
 
   /* Misc */
   --header-height:    64px;
   --radius-sm:        6px;
   --radius-md:        10px;
-  --radius-lg:        16px;
-  --shadow-sm:        0 1px 3px hsla(222,47%,11%,.07), 0 1px 2px hsla(222,47%,11%,.04);
-  --shadow-md:        0 4px 16px hsla(222,47%,11%,.08), 0 2px 4px hsla(222,47%,11%,.04);
-  --shadow-lg:        0 10px 32px hsla(222,47%,11%,.10), 0 4px 8px hsla(222,47%,11%,.04);
+  --radius-lg:        14px;
+  --shadow-sm:        0 2px 8px -1px rgba(120, 70, 20, 0.06);
+  --shadow-md:        0 4px 16px -2px rgba(120, 70, 20, 0.08);
+  --shadow-lg:        0 10px 30px -4px rgba(120, 70, 20, 0.10);
   --transition:       0.2s ease;
+}
+
+:root[data-theme='dark'] {
+  --bg-primary:       #181818;
+  --bg-secondary:     #222222;
+  --bg-surface:       #242424;
+  --bg-sidebar:       #141414;
+  --bg-hover:         #2A2A2A;
+  --bg-input:         #2A2A2A;
+
+  /* Specified Text Colors - Dark Mode */
+  --text-primary:     #FAF3E1;
+  --text-secondary:   #F5E7C6;
+  --text-muted:       #AAAAAA;
+  --text-placeholder: #777777;
+  --card-text:        #FAF3E1;
+  --heading-color:    #FAF3E1;
+  --link-color:       #FF6D1F;
+  --text-disabled:    #777777;
+  --text-white:       #FAF3E1;
+  --text:             #FAF3E1;
+
+  --border-color:     #333333;
+  --border-focus:     #FF6D1F;
+
+  --primary:          #FF6D1F;
+  --primary-dark:     #E0560D;
+  --primary-light:    #3A2012;
+  --primary-muted:    #4D2815;
+  --secondary:        #F5E7C6;
+  --accent:           #FF6D1F;
+
+  --sidebar-bg:           #141414;
+  --sidebar-border:       #2A2A2A;
+  --sidebar-text:         #F5E7C6;
+  --sidebar-active:       #FF6D1F;
+  --sidebar-hover:        #2A2A2A;
+  --sidebar-brand-text:   #FAF3E1;
+  --sidebar-hover-text:   #FFFFFF;
+
+  --success:          #4ADE80;
+  --success-bg:       #14532D;
+  --success-text:     #DCFCE7;
+  --warning:          #FBBF24;
+  --warning-bg:       #78350F;
+  --warning-text:     #FEF3C7;
+  --danger:           #F87171;
+  --danger-bg:        #7F1D1D;
+  --danger-text:      #FEE2E2;
+  --info:             #60A5FA;
+  --info-bg:          #1E3A8A;
+  --info-text:        #DBEAFE;
+
+  --bg:               #181818;
+  --card:             #242424;
+  --border:           #333333;
+  --border-light:     #2A2A2A;
+
+  --code-bg:          #141414;
+  --code-text:        #FAF3E1;
+
+  --dropdown-bg:      #242424;
+  --dropdown-header:  #181818;
+  --dropdown-text:    #FAF3E1;
+  --dropdown-muted:   #AAAAAA;
 }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   line-height: 1.6;
-  color: var(--text);
+  color: var(--text-primary);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
-::-webkit-scrollbar { width: 5px; height: 5px; }
+html, #root { background: var(--bg); color: var(--text-primary); }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+}
+
+a {
+  color: var(--link-color);
+}
+
+/* Attractive Code Editor & Console Styling */
+.code-editor-textarea {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, Monaco, monospace !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  padding: 16px !important;
+  tab-size: 4 !important;
+  caret-color: #38BDF8 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+.code-editor-textarea:focus {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: var(--border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: var(--border-light); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+

@@ -160,7 +160,7 @@ const UserDetails = () => {
                         </div>
                       </td>
                       <td className="pe-4 text-end">
-                        {t.linkedin_url ? (
+                        {t.linkedin_url && t.linkedin_url.startsWith('http') ? (
                           <a href={t.linkedin_url} target="_blank" rel="noreferrer" className="btn btn-sm btn-light text-primary rounded-circle" title="View LinkedIn Submission">
                             <i className="bi bi-linkedin"></i>
                           </a>

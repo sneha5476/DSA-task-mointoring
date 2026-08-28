@@ -67,8 +67,7 @@ const Uncompleted = () => {
             <div className="text-center py-5">
               <i className="bi bi-clock-history display-4 text-muted"></i>
               <h5 className="fw-bold mt-3">No Uncompleted Tasks</h5>
-              <p className="text-muted mb-4">All your claimed tasks are either ongoing or completed.</p>
-              <Link to="/problems" className="btn btn-primary">Browse Available Problems</Link>
+              <p className="text-muted mb-0">You do not have any claimed tasks waiting to be started.</p>
             </div>
           ) : (
             <div className="table-responsive">

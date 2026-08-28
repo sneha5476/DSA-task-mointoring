@@ -247,7 +247,7 @@ const AdminMonitoring = () => {
                         </td>
 
                         <td className="pe-4 text-end">
-                          {item.linkedin_url ? (
+                          {item.linkedin_url && item.linkedin_url.startsWith('http') ? (
                             <a
                               href={item.linkedin_url}
                               target="_blank"

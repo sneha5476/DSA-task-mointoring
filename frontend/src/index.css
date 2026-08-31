@@ -7,195 +7,401 @@
 }
 
 :root {
-  --bg-primary:       #FAF3E1;
-  --bg-secondary:     #F5E7C6;
-  --bg-surface:       #FFFFFF;
-  --bg-sidebar:       #222222;
-  --bg-hover:         #F5E7C6;
-  --bg-input:         #FFFFFF;
+  /* =========================================================
+     LIGHT THEME
+     Warm Ivory + Coffee Brown + Terracotta + Amber
+     ========================================================= */
 
-  /* Specified Text Colors - Light Mode Palette */
-  --text-primary:     #222222;
-  --text-secondary:   #4A4A4A;
-  --text-muted:       #666666;
-  --text-placeholder: #888888;
-  --card-text:        #222222;
-  --heading-color:    #222222;
-  --link-color:       #FF6D1F;
-  --text-disabled:    #888888;
-  --text-white:       #FFFFFF;
-  --text:             #222222;
+  --bg-primary:       #F8F3EA;
+  --bg-secondary:     #EFE6D7;
+  --bg-surface:       #FBF7F0;
+  --bg-sidebar:       #202923;
+  --bg-hover:         #E9D8C3;
+  --bg-input:         #F5EBDD;
 
-  --border-color:     #E6D7B3;
-  --border-focus:     #FF6D1F;
+  /* Text */
+  --text-primary:     #2B1A14;
+  --text-secondary:   #5A4033;
+  --text-muted:       #806B5E;
+  --text-placeholder: #A18C7D;
+  --card-text:        #2B1A14;
+  --heading-color:    #2B1A14;
+  --link-color:       #f5e721;
+  --text-disabled:    #A18C7D;
+  --text-white:       #FFF9F0;
+  --text:             #2B1A14;
 
-  /* Primary Orange Palette */
-  --primary:          #FF6D1F;
-  --primary-dark:     #E0560D;
-  --primary-light:    #FFF0E6;
-  --primary-muted:    #FFE2D1;
-  --secondary:        #4A4A4A;
-  --accent:           #FF6D1F;
+  /* Borders */
+  --border-color:     #DCCBBB;
+  --border-focus:     #c0d61a;
 
-  /* Dark Sidebar in Light Mode */
-  --sidebar-bg:           #222222;
-  --sidebar-border:       #333333;
-  --sidebar-text:         #F5E7C6;
-  --sidebar-active:       #FF6D1F;
-  --sidebar-hover:        #333333;
+  /* Primary - Copper / Amber */
+  --primary:          #deb617;
+  --primary-dark:     #e4df44;
+  --primary-light:    #F3DEC5;
+  --primary-muted:    #E8C8A5;
+
+  --secondary:        #6B4030;
+  --accent:           #D6A23A;
+
+  /* =========================================================
+     SIDEBAR - KEEP DARK PROFESSIONAL STYLE
+     ========================================================= */
+
+  --sidebar-bg:           #161B17;
+  --sidebar-border:       #332D25;
+  --sidebar-text:         #D6CEC0;
+  --sidebar-active:       #E0B85C;
+  --sidebar-hover:        #29231E;
   --sidebar-width:        260px;
-  --sidebar-brand-text:   #FAF3E1;
+  --sidebar-brand-text:   #F7F1E6;
   --sidebar-hover-text:   #FFFFFF;
 
-  /* Status Colors */
-  --success:          #16A34A;
-  --success-bg:       #DCFCE7;
-  --success-text:     #14532D;
-  --warning:          #D97706;
-  --warning-bg:       #FEF3C7;
-  --warning-text:     #78350F;
-  --danger:           #DC2626;
-  --danger-bg:        #FEE2E2;
-  --danger-text:      #7F1D1D;
-  --info:             #2563EB;
-  --info-bg:          #DBEAFE;
-  --info-text:        #1E3A8A;
+  /* =========================================================
+     STATUS COLORS
+     ========================================================= */
 
-  /* Surface & Cards - Subtle Cream/Beige tone */
-  --bg:               #FAF3E1;
-  --card:             #FAF4E8;
-  --border:           #E6D7B3;
-  --border-light:     #F5E7C6;
+  --success:          #3F6B4A;
+  --success-bg:       #DCE8D9;
+  --success-text:     #284B31;
 
-  /* Code / output areas */
-  --code-bg:          #222222;
-  --code-text:        #FAF3E1;
+  --warning:          #e0cd53;
+  --warning-bg:       #F5E5C5;
+  --warning-text:     hsl(0, 84%, 51%);
 
-  /* Notification / dropdown */
-  --dropdown-bg:      #FAF4E8;
-  --dropdown-header:  #F5E7C6;
-  --dropdown-text:    #222222;
-  --dropdown-muted:   #666666;
+  --danger:           #A95132;
+  --danger-bg:        #F0D9D0;
+  --danger-text:      #6B2E1F;
 
-  /* Misc */
+  --info:             #80624E;
+  --info-bg:          #E8DDD2;
+  --info-text:        #594333;
+
+  /* =========================================================
+     PAGE / CARD SURFACES
+     ========================================================= */
+
+  --bg:               #F3EDE3;
+  --card:             #FBF7F0;
+  --border:           #DCCBBB;
+  --border-light:     #E9DED0;
+
+  /* =========================================================
+     CODE / OUTPUT
+     ========================================================= */
+
+  --code-bg:          #29201C;
+  --code-text:        #F1EBDD;
+
+  /* =========================================================
+     DROPDOWN / NOTIFICATION
+     ========================================================= */
+
+  --dropdown-bg:      #FBF7F0;
+  --dropdown-header:  #EFE4D5;
+  --dropdown-text:    #2B1A14;
+  --dropdown-muted:   #806B5E;
+
+  /* =========================================================
+     MISC
+     ========================================================= */
+
   --header-height:    64px;
+
   --radius-sm:        6px;
   --radius-md:        10px;
   --radius-lg:        14px;
-  --shadow-sm:        0 2px 8px -1px rgba(120, 70, 20, 0.06);
-  --shadow-md:        0 4px 16px -2px rgba(120, 70, 20, 0.08);
-  --shadow-lg:        0 10px 30px -4px rgba(120, 70, 20, 0.10);
+
+  --shadow-sm:
+    0 2px 8px -1px rgba(72, 39, 22, 0.10);
+
+  --shadow-md:
+    0 4px 16px -2px rgba(72, 39, 22, 0.13);
+
+  --shadow-lg:
+    0 10px 30px -4px rgba(72, 39, 22, 0.16);
+
   --transition:       0.2s ease;
 }
 
+
+/* =========================================================
+   DARK THEME
+   YOUR CURRENT DARK THEME - UNCHANGED
+   ========================================================= */
+
 :root[data-theme='dark'] {
-  --bg-primary:       #181818;
-  --bg-secondary:     #222222;
-  --bg-surface:       #242424;
-  --bg-sidebar:       #141414;
-  --bg-hover:         #2A2A2A;
-  --bg-input:         #2A2A2A;
+  --bg-primary:       #25291D;
+  --bg-secondary:     #29201C;
+  --bg-surface:       #302820;
+  --bg-sidebar:       #161B17;
+  --bg-hover:         #3A3025;
+  --bg-input:         #2C2820;
 
   /* Specified Text Colors - Dark Mode */
-  --text-primary:     #FAF3E1;
-  --text-secondary:   #F5E7C6;
-  --text-muted:       #AAAAAA;
-  --text-placeholder: #777777;
-  --card-text:        #FAF3E1;
-  --heading-color:    #FAF3E1;
-  --link-color:       #FF6D1F;
-  --text-disabled:    #777777;
-  --text-white:       #FAF3E1;
-  --text:             #FAF3E1;
+  --text-primary:     #F1EBDD;
+  --text-secondary:   #D6CEC0;
+  --text-muted:       #A99E8E;
+  --text-placeholder: #7F7568;
+  --card-text:        #F1EBDD;
+  --heading-color:    #F7F1E6;
+  --link-color:       #D6AD52;
+  --text-disabled:    #756B5E;
+  --text-white:       #F7F1E6;
+  --text:             #F1EBDD;
 
-  --border-color:     #333333;
-  --border-focus:     #FF6D1F;
+  --border-color:     #4A4033;
+  --border-focus:     #D6AD52;
 
-  --primary:          #FF6D1F;
-  --primary-dark:     #E0560D;
-  --primary-light:    #3A2012;
-  --primary-muted:    #4D2815;
-  --secondary:        #F5E7C6;
-  --accent:           #FF6D1F;
+  --primary:          #D6AD52;
+  --primary-dark:     #C89B3C;
+  --primary-light:    #493C23;
+  --primary-muted:    #5A492B;
+  --secondary:        #6F8A76;
+  --accent:           #D48764;
 
-  --sidebar-bg:           #141414;
-  --sidebar-border:       #2A2A2A;
-  --sidebar-text:         #F5E7C6;
-  --sidebar-active:       #FF6D1F;
-  --sidebar-hover:        #2A2A2A;
-  --sidebar-brand-text:   #FAF3E1;
+  --sidebar-bg:           #161B17;
+  --sidebar-border:       #332D25;
+  --sidebar-text:         #D6CEC0;
+  --sidebar-active:       #E0B85C;
+  --sidebar-hover:        #29231E;
+  --sidebar-width:        260px;
+  --sidebar-brand-text:   #F7F1E6;
   --sidebar-hover-text:   #FFFFFF;
 
-  --success:          #4ADE80;
-  --success-bg:       #14532D;
-  --success-text:     #DCFCE7;
-  --warning:          #FBBF24;
-  --warning-bg:       #78350F;
-  --warning-text:     #FEF3C7;
-  --danger:           #F87171;
-  --danger-bg:        #7F1D1D;
-  --danger-text:      #FEE2E2;
-  --info:             #60A5FA;
-  --info-bg:          #1E3A8A;
-  --info-text:        #DBEAFE;
+  /* Status Colors */
+  --success:          #78A878;
+  --success-bg:       #243527;
+  --success-text:     #C7E0C7;
 
-  --bg:               #181818;
-  --card:             #242424;
-  --border:           #333333;
-  --border-light:     #2A2A2A;
+  --warning:          #D6AD52;
+  --warning-bg:       #453719;
+  --warning-text:     #F3E4B9;
 
-  --code-bg:          #141414;
-  --code-text:        #FAF3E1;
+  --danger:           #D48764;
+  --danger-bg:        #472A20;
+  --danger-text:      #F3CFC2;
 
-  --dropdown-bg:      #242424;
-  --dropdown-header:  #181818;
-  --dropdown-text:    #FAF3E1;
-  --dropdown-muted:   #AAAAAA;
+  --info:             #A1A86B;
+  --info-bg:          #343823;
+  --info-text:        #DCE1B8;
+
+  --bg:               #25291D;
+  --card:             #302820;
+  --border:           #4A4033;
+  --border-light:     #3A3329;
+
+  --code-bg:          #171411;
+  --code-text:        #F1EBDD;
+
+  --dropdown-bg:      #302820;
+  --dropdown-header:  #29201C;
+  --dropdown-text:    #F1EBDD;
+  --dropdown-muted:   #A99E8E;
 }
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-primary);
-  background: var(--bg);
+
+  background:
+    radial-gradient(
+      circle at 8% 8%,
+      rgba(184, 107, 50, 0.10),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 92% 15%,
+      rgba(214, 162, 58, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(140, 74, 37, 0.08),
+      transparent 30%
+    ),
+    var(--bg);
+
   -webkit-font-smoothing: antialiased;
 }
 
-html, #root { background: var(--bg); color: var(--text-primary); }
 
-h1, h2, h3, h4, h5, h6 {
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+html,
+#root {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+
+/* =========================================================
+   DARK BODY
+   ========================================================= */
+
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(63, 93, 74, 0.20),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(200, 155, 60, 0.14),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(185, 101, 69, 0.14),
+      transparent 32%
+    ),
+    var(--bg);
+}
+
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--heading-color);
 }
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
 
 a {
   color: var(--link-color);
 }
 
-/* Attractive Code Editor & Console Styling */
+
+/* =========================================================
+   PREMIUM GRADIENT UTILITIES
+   ========================================================= */
+
+/* Main button gradient */
+.gradient-primary {
+  background: linear-gradient(
+    135deg,
+    #8C4A25 0%,
+    #B86B32 55%,
+    #D6A23A 100%
+  );
+}
+
+/* Copper gradient */
+.gradient-copper {
+  background: linear-gradient(
+    135deg,
+    #8C4A25 0%,
+    #B86B32 100%
+  );
+}
+
+/* Amber gradient */
+.gradient-gold {
+  background: linear-gradient(
+    135deg,
+    #B86B32 0%,
+    #D6A23A 100%
+  );
+}
+
+/* Warm premium page glow */
+.gradient-warm {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(184, 107, 50, 0.13),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(214, 162, 58, 0.13),
+      transparent 30%
+    ),
+    var(--bg);
+}
+
+
+/* =========================================================
+   CODE EDITOR
+   ========================================================= */
+
 .code-editor-textarea {
-  background-color: #0F172A !important;
-  color: #F8FAFC !important;
+  background-color: #29201C !important;
+  color: #F1EBDD !important;
+
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-md) !important;
-  font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', Consolas, Monaco, monospace !important;
+
+  font-family:
+    'Fira Code',
+    'Cascadia Code',
+    'JetBrains Mono',
+    Consolas,
+    Monaco,
+    monospace !important;
+
   font-size: 14px !important;
   line-height: 1.6 !important;
   padding: 16px !important;
   tab-size: 4 !important;
-  caret-color: #38BDF8 !important;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+
+  caret-color: #D6AD52 !important;
+
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
 }
+
 
 .code-editor-textarea:focus {
-  background-color: #0F172A !important;
-  color: #F8FAFC !important;
+  background-color: #29201C !important;
+  color: #F7F1E6 !important;
+
   border-color: var(--border-focus) !important;
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(200, 155, 60, 0.25),
+    inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
 }
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--border-light); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--border-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

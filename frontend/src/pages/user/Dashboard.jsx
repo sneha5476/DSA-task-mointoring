@@ -4,7 +4,7 @@ import StatCard from '../../components/ui/StatCard';
 import StatusBadge from '../../components/ui/StatusBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import { useAuth } from '../../hooks/useAuth';
-import { supabase } from '../../services/supabaseClient';
+import { getUserAnalytics } from '../../services/analyticsApi';
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -24,50 +24,9 @@ const Dashboard = () => {
       setLoading(true);
 
       try {
-        // Fetch count of published problems
-        const { count: availCount } = await supabase
-          .from('problems')
-          .select('id', { count: 'exact', head: true })
-          .eq('status', 'PUBLISHED');
-
-        // Fetch user's task assignments
-        const { data: assignments, error } = await supabase
-          .from('task_assignments')
-          .select(`
-            id,
-            status,
-            progress,
-            created_at,
-            problem:problems (
-              id,
-              title,
-              topic,
-              difficulty,
-              due_date
-            )
-          `)
-          .eq('user_id', user.id)
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          console.error('Error fetching user assignments:', error.message);
-        }
-
-        const taskList = assignments || [];
-        const myTasks = taskList.length;
-        const uncompleted = taskList.filter((t) => t.status === 'UNCOMPLETED').length;
-        const ongoing = taskList.filter((t) => t.status === 'ONGOING').length;
-        const completed = taskList.filter((t) => t.status === 'COMPLETED').length;
-
-        setStats({
-          totalAvailableProblems: availCount || 0,
-          myTasks,
-          uncompleted,
-          ongoing,
-          completed,
-        });
-
-        setRecentTasks(taskList);
+        const analytics = await getUserAnalytics(user.id);
+        setStats(analytics.stats);
+        setRecentTasks(analytics.recentTasks || []);
       } catch (err) {
         console.error('Unexpected error loading user dashboard:', err);
       } finally {

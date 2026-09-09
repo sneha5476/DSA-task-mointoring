@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { supabase } from '../../services/supabaseClient';
+import { getSubmissionAnalytics } from '../../services/analyticsApi';
 
 const AdminSubmissions = () => {
   const [loading, setLoading] = useState(true);
@@ -18,94 +18,8 @@ const AdminSubmissions = () => {
   const fetchSubmissions = async () => {
     setLoading(true);
     try {
-      // 1. Fetch completed and ongoing task assignments with problem & profile details
-      const { data: assignments, error: aErr } = await supabase
-        .from('task_assignments')
-        .select(`
-          id,
-          user_id,
-          problem_id,
-          status,
-          progress,
-          completed_at,
-          updated_at,
-          created_at,
-          linkedin_url,
-          user:profiles (id, name, email),
-          problem:problems (id, title, topic, difficulty, maximum_score)
-        `)
-        .order('updated_at', { ascending: false });
-
-      if (aErr) console.error('Error fetching task assignments:', aErr.message);
-
-      // 2. Fetch saved code entries to correlate code submissions
-      const { data: savedCodes, error: sErr } = await supabase
-        .from('saved_code')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (sErr) console.error('Error fetching saved code:', sErr.message);
-
-      const savedMap = {};
-      (savedCodes || []).forEach((sc) => {
-        const key = `${sc.user_id}_${sc.problem_id}`;
-        if (!savedMap[key]) {
-          savedMap[key] = sc;
-        }
-      });
-
-      // 3. Combine task assignments + saved code into submission items
-      const submissionList = [];
-      (assignments || []).forEach((ta) => {
-        const key = `${ta.user_id}_${ta.problem_id}`;
-        const saved = savedMap[key];
-        
-        let meta = {};
-        if (ta.linkedin_url && ta.linkedin_url.startsWith('{')) {
-          try {
-            meta = JSON.parse(ta.linkedin_url);
-          } catch (e) {}
-        }
-
-        const sourceCode = saved?.source_code || meta.source_code || '';
-        const isCompleted = ta.status === 'COMPLETED';
-        const hasSubmittedCode = Boolean(sourceCode.strip ? sourceCode.strip() : sourceCode.trim());
-
-        // Show ONLY assignments where student has submitted code via Submit button
-        if (!hasSubmittedCode && !isCompleted && !meta.status) {
-          return;
-        }
-
-        const evalStatus = meta.status || (isCompleted ? 'Accepted' : 'Submitted');
-        const maxScore = ta.problem?.maximum_score || 5;
-        const scoreVal = meta.score !== undefined ? meta.score : isCompleted ? maxScore : 0;
-        const passedCount = meta.passed_tests !== undefined ? meta.passed_tests : isCompleted ? 3 : 0;
-        const totalCount = meta.total_tests !== undefined ? meta.total_tests : 3;
-
-        submissionList.push({
-          id: ta.id,
-          userId: ta.user_id,
-          userName: ta.user?.name || ta.user?.email?.split('@')[0] || 'Student',
-          userEmail: ta.user?.email || 'N/A',
-          problemId: ta.problem_id,
-          problemTitle: ta.problem?.title || 'DSA Problem',
-          problemTopic: ta.problem?.topic || 'DSA',
-          maxScore,
-          score: scoreVal,
-          status: evalStatus,
-          isCompleted,
-          language: saved?.language || meta.language || 'Python',
-          sourceCode: sourceCode || '# No code recorded',
-          passedCount,
-          totalCount,
-          timeMs: meta.time_ms || 120,
-          memoryMb: meta.memory_mb || 14.2,
-          submittedAt: ta.completed_at || ta.updated_at || ta.created_at,
-          meta,
-        });
-      });
-
-      setSubmissions(submissionList);
+      const analytics = await getSubmissionAnalytics();
+      setSubmissions(analytics.submissions || []);
     } catch (err) {
       console.error('Unexpected error loading submissions:', err);
     } finally {

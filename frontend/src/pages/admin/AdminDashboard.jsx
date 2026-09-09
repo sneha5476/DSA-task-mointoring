@@ -2,9 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import StatCard from '../../components/ui/StatCard';
 import StatusBadge from '../../components/ui/StatusBadge';
-import ProgressBar from '../../components/ui/ProgressBar';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { supabase } from '../../services/supabaseClient';
+import { getOverallAnalytics } from '../../services/analyticsApi';
 
 const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -27,62 +26,9 @@ const AdminDashboard = () => {
       setErrorMsg('');
 
       try {
-        // 1. Total users
-        const { count: usersCount, error: uErr } = await supabase
-          .from('profiles')
-          .select('id', { count: 'exact', head: true })
-          .eq('role', 'USER');
-
-        if (uErr) console.error('Error fetching users count:', uErr.message);
-
-        // 2. Total DSA problems
-        const { count: problemsCount, error: pErr } = await supabase
-          .from('problems')
-          .select('id', { count: 'exact', head: true });
-
-        if (pErr) console.error('Error fetching problems count:', pErr.message);
-
-        // 3. Task assignments
-        const { data: assignments, error: aErr } = await supabase
-          .from('task_assignments')
-          .select(`
-            id,
-            status,
-            progress,
-            created_at,
-            user:profiles (id, name, email),
-            problem:problems (id, title, topic, difficulty)
-          `)
-          .order('created_at', { ascending: false });
-
-        if (aErr) console.error('Error fetching task assignments:', aErr.message);
-
-        const taskList = assignments || [];
-        const assignedTasks = taskList.length;
-        const notStarted = taskList.filter((t) => t.status === 'UNCOMPLETED').length;
-        const ongoing = taskList.filter((t) => t.status === 'ONGOING').length;
-        const completed = taskList.filter((t) => t.status === 'COMPLETED').length;
-
-        const totalProgSum = taskList.reduce((acc, t) => acc + (t.progress || 0), 0);
-        const overallProgress = assignedTasks > 0 ? Math.round(totalProgSum / assignedTasks) : 0;
-
-        // 4. Calculate unassigned problems
-        const assignedProblemIds = new Set(taskList.map((t) => t.problem?.id).filter(Boolean));
-        const { data: allProbs } = await supabase.from('problems').select('id');
-        const unassignedProblems = (allProbs || []).filter((p) => !assignedProblemIds.has(p.id)).length;
-
-        setStats({
-          totalUsers: usersCount || 0,
-          totalProblems: problemsCount || 0,
-          assignedTasks,
-          unassignedProblems,
-          notStarted,
-          ongoing,
-          completed,
-          overallProgress,
-        });
-
-        setRecentAssignments(taskList);
+        const analytics = await getOverallAnalytics();
+        setStats(analytics.stats);
+        setRecentAssignments(analytics.recentAssignments || []);
       } catch (err) {
         console.error('Unexpected error loading admin dashboard:', err);
         setErrorMsg(err.message || 'Failed to load admin stats');
